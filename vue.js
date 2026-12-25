@@ -25,7 +25,7 @@
       msg = p < 0 ? 'Personne n\'a trouvé, la carte est perdue' : toi ? (R.res.vol ? 'Bien volé !' : 'Bien placé !') : c.nom(p) + (R.res.vol ? ' vole la carte' : ' a bien placé');
       if (c.actif) ac = '<button class="btn sun"' + A({ t: 'suite' }) + '>Malheur suivant</button>';
     } else if (c.actif) {
-      msg = (tab ? c.nom(me) + ', ' : '') + (me === R.lect ? (tab ? 'à' : 'À') + ' toi : où le places-tu ?' : (tab ? 'c' : 'C') + 'hacun son tour : tente de voler la carte');
+      msg = (tab ? c.nom(me) + ', ' : '') + (me === R.lect ? (tab ? 'à' : 'À') + ' toi : où le places-tu ?' : (tab ? 't' : 'T') + 'ente de voler la carte');
       ac = '<button class="btn sun"' + (S.i == null ? ' disabled' : A({ t: 'place', i: S.i })) + '>' + (S.i == null ? 'Touche un emplacement' : 'Placer ' + entre(J.bornes(G, me, S.i))) + '</button>';
     } else msg = c.nom(R.turn) + ' réfléchit…';
     var l = '<div class="titreMain">' + (qui === me && !tab ? 'Ta ligne' : 'Ligne de ' + c.nom(qui)) + ' · du moins grave au pire</div>' + ligne(c, qui, c.actif && ph === 'place');

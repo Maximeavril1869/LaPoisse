@@ -21,7 +21,7 @@ with sync_playwright() as p:
         n = 0; vu = set()
         while not pg.is_visible('#fin') and n < 2000:
             n += 1; ph = pg.evaluate('Noyau.etat().R.phase'); r = pg.evaluate('Noyau.etat().R.lignes[Noyau.etat().R.turn].length')
-            assert 'Toi' not in pg.inner_text('#game'), pg.inner_text('#game')
+            assert 'Toi' not in pg.inner_text('#opps') + pg.inner_text('#msg') + pg.inner_text('.titreMain')
             if ph == 'place':
                 i = pg.evaluate("(() => { const G = Noyau.etat(), q = JSON.parse(JSON.stringify(G)); q.seats.forEach(s => s.bot = 2); return Jeu.bot(q, G.R.turn).i })()"); pg.locator('.ici').nth(i).click()
             cle = ph + str(r >= 7); 

@@ -8,6 +8,7 @@
 4. Ajout au noyau commun du mode « Tous sur cet appareil ».
 5. Sur iPhone, le malheur en cours reste collé en haut quand la ligne est longue.
 6. Tests passés : moteur sur tous les effectifs et réglages, règles précises, parcours solo, un appareil partagé, deux appareils et un plateau dans Chrome (faux serveur), ouverture hors ligne.
+7. Premier envoi suivi d'une correction du message de vol et du test sur appareil partagé, qui prenait le mot « Toi » d'un malheur pour une erreur.
 
 ## À faire
 
