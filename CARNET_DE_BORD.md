@@ -10,6 +10,10 @@
 6. Tests passés : moteur sur tous les effectifs et réglages, règles précises, parcours solo, un appareil partagé, deux appareils et un plateau dans Chrome (faux serveur), ouverture hors ligne.
 7. Premier envoi suivi d'une correction du message de vol et du test sur appareil partagé, qui prenait le mot « Toi » d'un malheur pour une erreur.
 
+## 2026-12-26 — 2 : plus de zoom au double appui
+
+- Correction : un double appui zoomait l’écran sur iPhone. `touch-action: manipulation` posé sur tous les éléments, et garde sur `touchend` (le second appui est rejoué en clic).
+
 ## À faire
 
 - Valider sur iPhone et iPad réels, et en ligne avec le vrai service.

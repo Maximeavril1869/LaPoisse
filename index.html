@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>La Poisse</title>
-<link rel="stylesheet" href="noyau.css?v=1">
+<link rel="stylesheet" href="noyau.css?v=2">
 <style>
 /* Identité propre au jeu */
 :root{--fond:#1A1420;--carte:#271D31;--trait:#4B3A5C;--encre:#F8F0FA;--doux:#BBA6C6;--accent:#DD6BFF;--surAccent:#22052C;--voile:color-mix(in srgb,#DD6BFF 14%,#271D31);
@@ -26,6 +26,19 @@
 .opp.turn .inf{color:var(--accent)}.rate{font-size:13px;color:var(--doux);text-align:center}.perso{display:flex;gap:8px;align-items:center;border-top:1px solid var(--trait);padding:8px 0;font-size:14px}.perso span:nth-child(2){flex:1;overflow-wrap:anywhere}.perso button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--trait);background:transparent}.hero .note{font-size:28px;padding:8px 12px}#fP{display:flex;flex-direction:column;gap:8px}#mine{margin-top:0}#table{position:sticky;top:0;z-index:5;background:var(--fond);padding:4px 0 8px}.mal{min-height:104px}
 @media (min-width:700px){.ici{min-height:42px;font-size:15px}.rg{font-size:17px;min-height:44px}.mal{max-width:600px;font-size:28px;min-height:170px}.ligne{max-width:680px}}
 </style>
+<style>*{touch-action:manipulation}</style>
+<script>
+/* Pas de zoom au double appui (iPhone) : le second appui rapproché est annulé puis rejoué en clic. */
+(function(){var t=0,x=0,y=0,sx=0,sy=0,deux=false;
+document.addEventListener('touchstart',function(e){deux=e.touches.length>1;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){var p=e.changedTouches[0],n=Date.now(),c=e.target,
+double=!deux&&n-t<350&&Math.abs(p.clientX-x)<40&&Math.abs(p.clientY-y)<40&&Math.abs(p.clientX-sx)<10&&Math.abs(p.clientY-sy)<10;
+t=n;x=p.clientX;y=p.clientY;
+if(!double||!e.cancelable||!c.closest||c.closest('input,textarea,select,label,a,[disabled],[contenteditable]'))return;
+e.preventDefault();
+c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+},{passive:false});})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -75,12 +88,12 @@
 <dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
 <dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
 <dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
-<script>window.APP_VERSION = '1';</script>
-<script src="outils.js?v=1"></script>
-<script src="malheurs.js?v=1"></script>
-<script src="jeu.js?v=1"></script>
-<script src="vue.js?v=1"></script>
-<script src="en-ligne.js?v=1"></script>
-<script src="noyau.js?v=1"></script>
+<script>window.APP_VERSION = '2';</script>
+<script src="outils.js?v=2"></script>
+<script src="malheurs.js?v=2"></script>
+<script src="jeu.js?v=2"></script>
+<script src="vue.js?v=2"></script>
+<script src="en-ligne.js?v=2"></script>
+<script src="noyau.js?v=2"></script>
 </body>
 </html>

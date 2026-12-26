@@ -48,3 +48,7 @@ Toutes les applications du compte partagent la même origine GitHub Pages. `sw.j
 ## Identité visuelle
 
 Mode sombre uniquement : fond #1A1420, surfaces #271D31, texte #F8F0FA, accent #DD6BFF, carte claire inclinée #F6ECF7. Les notes vont du vert au rouge. Haut d'écran : réglage de Plan du jour.
+
+## Tactile
+
+Pas de zoom au double appui : style et garde dans le `<head>` de chaque page.
